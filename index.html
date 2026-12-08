@@ -1,0 +1,548 @@
+<!DOCTYPE html>
+<html lang="en-IE">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WP2 Quiz Revision</title>
+<meta name="claude:search" content="A revision site for a Web Programming 2 quiz covering MongoDB, REST, CORS, Express middleware, JWT and token authentication, password hashing, cookies, OAuth and OpenID Connect, and Angular routing, guards, lazy loading, SSR and interceptors. Study with quiz-ready notes, flip through index-card flashcards, or take a scored multiple choice practice quiz. Styled like ruled revision index cards on a deep blue band.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,400;7..72,600;7..72,700&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+<style>
+/* VOICE: calm, exam-focused, a good tutor's crib sheet.
+   IDEA: a stack of ruled revision index cards (blue rules, red margin line).
+   PICTURE: the working flashcard itself, large, at the top.
+   COLOUR and TYPE: white card stock, prussian blue band, carmine margin accent; Literata throughout.
+   LAYOUT: blue header band with tabs, then one active mode; notes as index cards in a single column. */
+:root{color-scheme:light dark;--bg:light-dark(#f4f6f9,#0f1217);--card:light-dark(#fff,#181c24);--ink:light-dark(#10131a,#e8eaf0);--mute:light-dark(#4a5263,#a7afbf);--blue:light-dark(#0b4f8a,#6fb0ff);--band:light-dark(#0b4f8a,#0a2a4a);--red:light-dark(#c1121f,#ff6b74);--rule:light-dark(#d6e4f3,#243246);--line:light-dark(#dde2ea,#2a303c);--ok:light-dark(#1d6b3a,#6fd39a);--okbg:light-dark(#e6f4ea,#14301f);--badbg:light-dark(#fbe7e8,#3a1418)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Literata,Georgia,serif;overflow-x:clip}
+.band{padding:clamp(24px,4vw,56px) max(5vw,16px)}.wrap{max-width:1000px;margin:0 auto}
+pre,.scroll{overflow-x:auto}code{overflow-wrap:anywhere;font:14px/1.5 "JetBrains Mono",ui-monospace,monospace}html{scroll-padding-top:72px}
+button{font:inherit;cursor:pointer}button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.hd{background:var(--band);color:#fff;padding-bottom:0}
+.hd h1{font-size:clamp(30px,5vw,46px);line-height:1.05;margin:0 0 10px;text-wrap:balance;font-weight:700}
+.hd p{margin:0 0 18px;max-width:62ch;color:#d9e6f5}
+.prog{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:22px;font-size:15px}
+.meter{flex:1 1 200px;max-width:320px;height:10px;background:rgba(255,255,255,.2);border-radius:6px;overflow:hidden}
+.meter i{display:block;height:100%;width:0;background:#fff;transition:width .3s}
+.tabs{display:flex;gap:4px;flex-wrap:wrap}
+.tabs a{color:#fff;text-decoration:none;padding:12px 20px;border-radius:10px 10px 0 0;font-weight:600;min-height:44px;background:rgba(255,255,255,.1)}
+.tabs a[aria-current=page]{background:var(--bg);color:var(--ink)}
+</style>
+<header class="band hd"><div class="wrap">
+  <h1>Web Programming 2 quiz revision</h1>
+  <p>Every topic from the three revision slides, with quiz-ready answers, index-card flashcards and a scored practice quiz.</p>
+  <div class="prog"><div class="meter" aria-hidden="true"><i id="mbar"></i></div><span id="mtxt">0 of 23 topics marked known</span></div>
+  <nav class="tabs" aria-label="Modes"><a href="#cards" data-v="cards">Flashcards</a><a href="#notes" data-v="notes">Notes</a><a href="#quiz" data-v="quiz">Practice quiz</a></nav>
+</div></header>
+
+<style>
+.view{display:none}.view.on{display:block}
+.bar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:16px}
+select,input[type=search]{font:16px Literata,serif;padding:10px 12px;min-height:44px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink)}
+.btn{min-height:44px;padding:10px 18px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-weight:600}
+.btn.pri{background:var(--blue);border-color:var(--blue);color:var(--card)}
+.btn.good{background:var(--okbg);border-color:var(--ok);color:var(--ok)}
+.btn.again{background:var(--badbg);border-color:var(--red);color:var(--red)}
+.ix{position:relative;background:var(--card);border-radius:6px;box-shadow:0 1px 0 var(--line),0 10px 30px -14px rgba(10,30,60,.35);background-image:repeating-linear-gradient(to bottom,transparent 0 31px,var(--rule) 31px 32px);background-position:0 64px;padding:20px 24px 24px 56px}
+.ix::before{content:"";position:absolute;left:38px;top:0;bottom:0;width:2px;background:var(--red);opacity:.55}
+.fc{width:100%;min-height:clamp(300px,42vh,420px);display:flex;flex-direction:column;justify-content:center;text-align:left;border:0;color:var(--ink);font-family:inherit}
+.fc .tag{position:absolute;top:16px;left:56px;font-size:13px;color:var(--mute)}
+.fc .side{position:absolute;top:16px;right:22px;font-size:13px;color:var(--red);font-weight:600}
+.fc .q{font-size:clamp(22px,3.4vw,32px);line-height:1.25;font-weight:600;text-wrap:balance;margin:28px 0 0}
+.fc .a{font-size:clamp(17px,2.2vw,20px);line-height:1.6;margin:28px 0 0}
+.fc .hint{position:absolute;bottom:14px;right:22px;font-size:13px;color:var(--mute)}
+.ctl{display:flex;gap:10px;flex-wrap:wrap;justify-content:space-between;margin-top:16px}
+.ctl div{display:flex;gap:10px;flex-wrap:wrap}
+.count{color:var(--mute);font-size:15px}
+</style>
+<main>
+<section class="band view" id="v-cards" aria-labelledby="cards-h"><div class="wrap">
+  <h2 id="cards-h" class="sr">Flashcards</h2>
+  <div class="bar">
+    <label for="fgrp" class="count">Deck</label>
+    <select id="fgrp"><option value="all">All topics</option><option value="1">Slide 1: MongoDB to refresh tokens</option><option value="2">Slide 2: passwords to OAuth</option><option value="3">Slide 3: Angular</option><option value="0">Extra: 3-tier and N-tier</option></select>
+    <button class="btn" id="fshuf">Shuffle</button>
+    <span class="count" id="fcount"></span>
+  </div>
+  <button class="ix fc" id="fcard" aria-live="polite"><span class="tag" id="ftag"></span><span class="side" id="fside">Question</span><span class="q" id="fq"></span><span class="a" id="fa" hidden></span><span class="hint">Click or press Space to flip</span></button>
+  <div class="ctl">
+    <div><button class="btn" id="fprev">← Previous</button><button class="btn" id="fnext">Next →</button></div>
+    <div><button class="btn again" id="fagain">Again</button><button class="btn good" id="fgot">Got it</button></div>
+  </div>
+</div></section>
+
+<style>
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.jump{display:flex;gap:8px;margin:0 0 18px;padding-bottom:4px}
+.jump a{flex:none;padding:8px 14px;border-radius:20px;border:1px solid var(--line);background:var(--card);color:var(--ink);text-decoration:none;font-size:15px;min-height:40px}
+@media(min-width:900px){.jump{position:sticky;top:0;z-index:2;background:var(--bg);padding:10px 0}}
+.grp{font-size:clamp(24px,3vw,30px);line-height:1.1;margin:34px 0 14px;color:var(--blue)}
+.topic{margin:0 0 20px;padding-top:18px}
+.topic header{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap}
+.topic h3{font-size:22px;line-height:1.25;margin:0;text-wrap:balance}
+.know{min-height:40px;padding:6px 14px;border-radius:20px;border:1px solid var(--line);background:transparent;color:var(--mute);font-size:14px}
+.know[aria-pressed=true]{background:var(--okbg);border-color:var(--ok);color:var(--ok)}
+.ans{background:light-dark(#eef4fb,#132235);border-left:4px solid var(--blue);padding:12px 16px;margin:14px 0;border-radius:0 6px 6px 0}
+.ans b{color:var(--blue)}
+.topic ul{padding-left:20px;margin:10px 0}.topic li{margin:4px 0}
+.trap{border-left:4px solid var(--red);padding:8px 14px;background:var(--badbg);border-radius:0 6px 6px 0;margin:12px 0;font-size:15px}
+.trap b{color:var(--red)}
+.topic pre{background:light-dark(#f3f5f8,#0d1016);border:1px solid var(--line);border-radius:6px;padding:12px 14px;margin:12px 0}
+table{border-collapse:collapse;width:100%;font-size:15px;margin:10px 0}th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}th{color:var(--mute);font-weight:600}
+.empty{color:var(--mute);font-style:italic}
+@media(max-width:600px){.ix{padding:18px 16px 20px 40px}.ix::before{left:26px}.fc .tag{left:40px}table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+<section class="band view" id="v-notes" aria-labelledby="notes-h"><div class="wrap">
+  <h2 id="notes-h" class="sr">Notes</h2>
+  <div class="bar"><input type="search" id="nsearch" placeholder="Search notes, e.g. 403, preflight, bcrypt" aria-label="Search notes" style="flex:1 1 260px"><span class="count" id="nres"></span></div>
+  <nav class="jump scroll" aria-label="Sections"><a href="#g1">Slide 1</a><a href="#g2">Slide 2</a><a href="#g3">Slide 3: Angular</a><a href="#g0">Extra: architecture</a></nav>
+
+  <h2 class="grp" id="g1">Slide 1: What to revise</h2>
+
+  <article class="ix topic" data-id="mongo"><header><h3>MongoDB</h3><button class="know">Mark known</button></header>
+    <p class="ans"><b>Quiz answer:</b> MongoDB is an open source NoSQL document database. It stores data as JSON-like documents (BSON) grouped into collections inside a database, rather than rows in tables. The schema is flexible, it scales horizontally with sharding and stays available with replica sets.</p>
+    <ul>
+      <li><b>Document</b> = one record (like a row), with a unique <code>_id</code> (an ObjectId by default). <b>Collection</b> = group of documents (like a table). <b>Database</b> = container of collections.</li>
+      <li><b>Embed</b> related data when it's read together and bounded (one-to-few). <b>Reference</b> by ObjectId when it's shared, large or grows without limit; Mongoose <code>populate()</code> follows references.</li>
+      <li><b>Mongoose</b> adds schemas, validation, defaults and models in the app, so data stays consistent even though MongoDB itself doesn't enforce structure.</li>
+      <li>Pros: flexible model, documents map neatly to JS/TS objects, horizontal scaling, rich queries and aggregation pipelines, indexes, automatic failover.</li>
+      <li>Cons: joins are limited (<code>$lookup</code>), embedding duplicates data, loose schemas get messy without discipline. Highly relational data with complex transactions may suit SQL better, though MongoDB does support multi-document transactions.</li>
+    </ul>
+  </article>
+
+  <article class="ix topic" data-id="rest"><header><h3>REST API: methods and endpoints</h3><button class="know">Mark known</button></header>
+    <p class="ans"><b>Quiz answer:</b> REST (Representational State Transfer) is an architectural style for APIs over HTTP. Everything is a resource identified by a URL (nouns), the HTTP method says what to do with it, each request is stateless, and the server returns a representation (usually JSON) plus a status code.</p>
+    <table class="stack"><thead><tr><th>Method</th><th>Endpoint</th><th>Does</th><th>Success code</th></tr></thead><tbody>
+      <tr><td>GET</td><td><code>/catches</code></td><td>List all (filter with <code>?species=pike</code>)</td><td>200</td></tr>
+      <tr><td>GET</td><td><code>/catches/:id</code></td><td>Read one</td><td>200 (404 if missing)</td></tr>
+      <tr><td>POST</td><td><code>/catches</code></td><td>Create</td><td>201 Created</td></tr>
+      <tr><td>PUT</td><td><code>/catches/:id</code></td><td>Replace whole resource</td><td>200 or 204</td></tr>
+      <tr><td>PATCH</td><td><code>/catches/:id</code></td><td>Partial update</td><td>200 or 204</td></tr>
+      <tr><td>DELETE</td><td><code>/catches/:id</code></td><td>Remove</td><td>204 (or 200)</td></tr>
+    </tbody></table>
+    <ul>
+      <li><b>2xx</b>: 200 OK, 201 Created, 204 No Content. <b>3xx</b>: 301 Moved Permanently, 304 Not Modified (cache still valid).</li>
+      <li><b>4xx</b>: 400 Bad Request (invalid body, failed Zod validation), 401 not authenticated, 403 authenticated but not allowed, 404 Not Found, 405 Method Not Allowed, 409 Conflict (email already exists), 429 Too Many Requests (rate limit hit).</li>
+      <li><b>5xx</b>: 500 Internal Server Error, 502 Bad Gateway (bad reply from upstream), 503 Service Unavailable, 504 Gateway Timeout.</li>
+    </ul>
+    <p class="trap"><b>Trap:</b> 401 is called "Unauthorized" but means <i>unauthenticated</i>. 429 is about exceeding a rate limit over time, not just two requests arriving together.</p>
+  </article>
+
+  <article class="ix topic" data-id="safe"><header><h3>What do safe and idempotent mean?</h3><button class="know">Mark known</button></header>
+    <p class="ans"><b>Quiz answer:</b> A <b>safe</b> method doesn't change server state, it only reads (GET, HEAD, OPTIONS). An <b>idempotent</b> method leaves the server in the same state whether you send it once or many times (GET, HEAD, OPTIONS, PUT, DELETE). POST is neither, and PATCH is not guaranteed to be idempotent.</p>
+    <table class="stack"><thead><tr><th>Method</th><th>Safe</th><th>Idempotent</th></tr></thead><tbody>
+      <tr><td>GET, HEAD, OPTIONS</td><td>Yes</td><td>Yes</td></tr><tr><td>PUT</td><td>No</td><td>Yes</td></tr><tr><td>DELETE</td><td>No</td><td>Yes</td></tr><tr><td>PATCH</td><td>No</td><td>Not guaranteed</td></tr><tr><td>POST</td><td>No</td><td>No</td></tr>
+    </tbody></table>
+    <ul>
+      <li><code>DELETE /users/42</code> twice: first 204, then 404. Different responses, same end state (user 42 gone), so it's idempotent.</li>
+      <li><code>POST /orders</code> three times makes three orders: why double clicking "Pay" is dangerous.</li>
+      <li>Every safe method is idempotent, but not every idempotent method is safe (DELETE).</li>
+      <li>Safe doesn't mean the server does nothing (it may log), only that the client isn't asking for a change.</li>
+    </ul>
+  </article>
+
+  <article class="ix topic" data-id="cors"><header><h3>What is CORS and why do we need it?</h3><button class="know">Mark known</button></header>
+    <p class="ans"><b>Quiz answer:</b> CORS (Cross-Origin Resource Sharing) is a browser mechanism that relaxes the same-origin policy. By default a page's JavaScript can't read responses from a different origin (scheme + host + port). The server opts in by sending <code>Access-Control-Allow-*</code> headers. We need it because our Angular app (localhost:4200) and Express API (localhost:3000) are different origins.</p>
+    <ul>
+      <li>The <b>browser</b> enforces CORS. Postman and curl ignore it, which is why a request works there but fails in Angular.</li>
+      <li><b>Preflight:</b> for "non-simple" requests (PUT, PATCH, DELETE, a JSON content type, or an <code>Authorization</code> header) the browser first sends an <code>OPTIONS</code> request asking permission.</li>
+      <li><b>Cookies:</b> to send credentials cross-origin the client sets <code>credentials: 'include'</code> (fetch) or <code>withCredentials: true</code> (Angular), and the server must send <code>Access-Control-Allow-Credentials: true</code> with a specific origin, never <code>*</code>.</li>
+      <li>Use an explicit allow list of origins in production.</li>
+    </ul>
+<pre><code>import cors from 'cors';
+app.use(cors({ origin: ['http://localhost:4200'], credentials: true }));</code></pre>
+    <p class="trap"><b>Trap:</b> CORS doesn't limit you to four methods; the server lists whichever methods it allows (<code>Access-Control-Allow-Methods</code>). And CORS doesn't protect your server from attackers, it only controls what browsers let pages read.</p>
+  </article>
+
+  <article class="ix topic" data-id="express"><header><h3>Middleware, routes and route parameters in Express</h3><button class="know">Mark known</button></header>
+    <p class="ans"><b>Quiz answer:</b> A <b>route</b> maps an HTTP method and path to a handler. A <b>route parameter</b> is a named URL segment like <code>:id</code>, read from <code>req.params</code>. <b>Middleware</b> is a function <code>(req, res, next)</code> that runs in registration order and either ends the response or calls <code>next()</code>; it's used for parsing, logging, auth, validation and errors.</p>
+<pre><code>app.use(express.json());                       // built-in: parses JSON bodies
+app.get('/catches/:id', (req, res) =&gt; {        // route + route parameter
+  res.json({ id: req.params.id });
+});
+app.get('/catches', (req, res) =&gt; {            // query string: /catches?species=pike
+  res.json({ species: req.query.species });
+});
+app.delete('/catches/:id', authenticate, requireAdmin, deleteCatch); // route-level middleware
+app.use((err, req, res, next) =&gt; res.status(500).json({ message: 'Server error' })); // error handler, last</code></pre>
+    <ul>
+      <li><code>req.params</code> identifies a resource, <code>req.query</code> filters/sorts/pages, <code>req.body</code> carries data for POST/PUT/PATCH.</li>
+      <li>Types: application level (<code>app.use</code>), router level (<code>express.Router()</code>), built-in (<code>express.json</code>, <code>express.static</code>), third party (cors, helmet, morgan, cookie-parser), error handling (4 arguments, registered last).</li>
+      <li>Forget <code>next()</code> without responding and the request hangs.</li>
+      <li>Order matters: put <code>/users/me</code> before <code>/users/:id</code> or "me" gets treated as an id.</li>
+    </ul>
+  </article>
+
+  <article class="ix topic" data-id="authnz"><header><h3>What is authentication? What is authorisation?</h3><button class="know">Mark known</button></header>
+    <p class="ans"><b>Quiz answer:</b> <b>Authentication</b> (AuthN) answers "who are you?" by verifying identity (password, token, fingerprint). <b>Authorisation</b> (AuthZ) answers "what are you allowed to do?" by checking permissions such as role or ownership once identity is known. Authentication always comes first. Failing AuthN gives 401, failing AuthZ gives 403.</p>
+    <ul><li>Example: logging in is AuthN; an admin-only delete, or "you can only edit your own catches", is AuthZ.</li></ul>
+  </article>
+
+  <article class="ix topic" data-id="token"><header><h3>How does token based authentication work?</h3><button class="know">Mark known</button></header>
+    <p class="ans"><b>Quiz answer:</b> The client logs in with credentials, the server verifies them and issues a signed token (usually a JWT). The client stores it and sends it on every request in <code>Authorization: Bearer &lt;token&gt;</code>. The server verifies the signature each time without looking anything up, so it stays stateless and any server instance can validate the request.</p>
+  </article>
+
+  <article class="ix topic" data-id="jwt"><header><h3>What is a JWT, its parts, and how is it secure?</h3><button class="know">Mark known</button></header>
+    <p class="ans"><b>Quiz answer:</b> A JSON Web Token has three Base64URL encoded parts separated by dots: <code>header.payload.signature</code>. The header gives the algorithm and type, the payload holds claims about the user, and the signature is computed over header + payload with a secret or private key. It's secure because any change to the payload breaks the signature, and only the key holder can make a valid one.</p>
+    <ul>
+      <li>Header: <code>{"alg":"HS256","typ":"JWT"}</code>. Payload: <code>{"sub":"42","role":"admin","exp":1765000000}</code>. Signature: <code>HMACSHA256(base64url(header) + "." + base64url(payload), secret)</code>.</li>
+      <li>Standard claims: <code>sub</code> subject, <code>iat</code> issued at, <code>exp</code> expiry, <code>iss</code> issuer, <code>aud</code> audience.</li>
+      <li>The payload is <b>encoded, not encrypted</b>: anyone can read it, so no passwords or secrets.</li>
+      <li>Use short expiry, keep the secret in an env variable, and pin the algorithm when verifying (blocks the <code>alg: none</code> attack).</li>
+    </ul>
+<pre><code>const token = jwt.sign({ sub: user.id, role: user.role }, process.env.JWT_SECRET, { expiresIn: '15m' });
+const payload = jwt.verify(token, process.env.JWT_SECRET, { algorithms: ['HS256'] });</code></pre>
+  </article>
+
+  <article class="ix topic" data-id="hash"><header><h3>What is hashing versus encryption?</h3><button class="know">Mark known</button></header>
+    <p class="ans"><b>Quiz answer:</b> <b>Hashing</b> is one way: it turns input into a fixed length digest that can't be reversed, used to verify data without storing it (passwords, integrity checks). <b>Encryption</b> is two way: data is scrambled with a key and can be decrypted back, used for confidential data you need to read again (messages, files, card data).</p>
+    <ul><li>Hash examples: bcrypt, Argon2, SHA-256. Encryption examples: AES (symmetric, one key), RSA (asymmetric, public/private keys).</li><li>Rule: never need the original back? Hash it. Need to read it later? Encrypt it.</li><li>Encoding (Base64) is neither: no key, trivially reversible.</li></ul>
+  </article>
+
+  <article class="ix topic" data-id="refresh"><header><h3>JWT: why do we need refresh tokens?</h3><button class="know">Mark known</button></header>
+    <p class="ans"><b>Quiz answer:</b> Access tokens go with every request, so they're kept short lived (around 15 minutes) to limit damage if stolen. Making users log in every 15 minutes is bad UX, so a long lived refresh token is used only to get new access tokens. Because refresh tokens are tracked server side, they can be revoked, which pure stateless JWTs can't.</p>
+    <ol><li>Login returns a short access token and a long refresh token (ideally in an HttpOnly cookie).</li><li>Access token expires, API returns 401.</li><li>Client sends the refresh token to <code>/auth/refresh</code> and gets a new access token.</li><li>If the refresh token is expired or revoked, the user logs in again.</li></ol>
+    <ul><li><b>Rotation:</b> each refresh issues a new refresh token and invalidates the old one; reuse of an old one signals theft.</li></ul>
+  </article>
+
+  <h2 class="grp" id="g2">Slide 2: Quiz next Wednesday, more revision</h2>
+
+  <article class="ix topic" data-id="pw"><header><h3>Best way to store passwords in your own database</h3><button class="know">Mark known</button></header>
+    <p class="ans"><b>Quiz answer:</b> Never store plain text or encrypted passwords, and never use fast hashes (MD5, SHA-1, plain SHA-256). Use a slow, salted, purpose built password hashing algorithm: bcrypt, Argon2 or scrypt. Store only the hash, and on login compare the entered password against it.</p>
+    <ul><li><b>Salt:</b> unique random value per password, so identical passwords give different hashes and rainbow tables fail. bcrypt generates it and stores it inside the hash.</li><li><b>Work factor (cost):</b> makes hashing deliberately slow so brute force is expensive; raise it as hardware improves.</li><li><b>Pepper</b> (optional): a secret added to every password, stored outside the database.</li></ul>
+<pre><code>const hash = await bcrypt.hash(password, 12);              // register, cost 12
+const ok = await bcrypt.compare(password, user.passwordHash); // login</code></pre>
+  </article>
+
+  <article class="ix topic" data-id="secure"><header><h3>How can you secure a REST API?</h3><button class="know">Mark known</button></header>
+    <p class="ans"><b>Quiz answer:</b> REST isn't secure by itself, it's only an architectural style. You secure it with HTTPS, authentication and authorisation on every protected route, input validation, rate limiting, a strict CORS allow list, security headers, safe error messages and good secret handling.</p>
+    <ul><li><b>HTTPS/TLS</b> everywhere.</li><li><b>AuthN and AuthZ</b> on every protected endpoint, including resource ownership checks.</li><li><b>Validate and sanitise input</b> (Zod) against NoSQL injection and XSS.</li><li><b>Rate limiting</b> against brute force and DoS (429).</li><li><b>CORS allow list</b>, <b>helmet</b> security headers.</li><li><b>No leaky errors</b>: no stack traces, generic "invalid email or password".</li><li><b>No secrets in URLs</b>; secrets in env variables; short-lived tokens; hashed passwords; logging, monitoring, updated dependencies.</li></ul>
+  </article>
+
+  <article class="ix topic" data-id="sess"><header><h3>Session based vs token based authorisation</h3><button class="know">Mark known</button></header>
+    <p class="ans"><b>Quiz answer:</b> With <b>sessions</b> the server stores the login state and the browser holds only a session ID cookie, which the server looks up on each request. With <b>tokens</b> the server stores nothing; the client holds a signed token and the server just verifies its signature. Sessions are easy to revoke but harder to scale; tokens scale easily but are hard to revoke before they expire.</p>
+    <table class="stack"><thead><tr><th></th><th>Session based</th><th>Token based (JWT)</th></tr></thead><tbody>
+      <tr><td>State</td><td>Stateful, stored on server</td><td>Stateless, inside the token</td></tr>
+      <tr><td>Client holds</td><td>Session ID cookie</td><td>Token (header or cookie)</td></tr>
+      <tr><td>Scaling</td><td>Needs shared session store</td><td>Any server can verify</td></tr>
+      <tr><td>Revoking</td><td>Delete the session</td><td>Wait for expiry, or keep a denylist</td></tr>
+      <tr><td>Best for</td><td>Server-rendered web apps</td><td>SPAs, mobile, microservices, many domains</td></tr>
+      <tr><td>Main risk</td><td>CSRF, session fixation</td><td>XSS if in localStorage; stolen token valid until expiry</td></tr>
+    </tbody></table>
+  </article>
+
+  <article class="ix topic" data-id="ourflow"><header><h3>Explain the flow of auth in our application</h3><button class="know">Mark known</button></header>
+    <p class="ans"><b>Quiz answer:</b> The user registers and the server validates the input and stores a bcrypt hash. On login the server compares the password with the hash and, if it matches, signs a JWT. Angular stores the token and an HTTP interceptor attaches it to every request. Auth middleware on the server verifies it and sets <code>req.user</code>, role middleware checks permissions, and Angular route guards control which pages show.</p>
+    <ol>
+      <li><b>Register</b> <code>POST /auth/register</code>: validate with Zod, hash with <code>bcrypt.hash</code>, save the user (409 if the email exists).</li>
+      <li><b>Login</b> <code>POST /auth/login</code>: find user, <code>bcrypt.compare</code>; on success sign an access token (plus refresh token if used) and return it or set it as an HttpOnly cookie. Wrong details: 401 with a generic message.</li>
+      <li><b>Client:</b> Angular stores the token; the auth interceptor adds <code>Authorization: Bearer &lt;token&gt;</code>; route guards keep logged-out users off protected pages and non-admins off admin pages.</li>
+      <li><b>Protected route:</b> auth middleware extracts the token, runs <code>jwt.verify</code>, attaches the payload to <code>req.user</code> and calls <code>next()</code>, or returns <b>401</b>.</li>
+      <li><b>Authorisation:</b> role or ownership middleware (e.g. only admins remove junk catches) returns <b>403</b> if not allowed.</li>
+    </ol>
+    <p class="empty">Written around a fishing catch logger with users and admins; swap in the exact names from your own code.</p>
+  </article>
+
+  <article class="ix topic" data-id="cookies"><header><h3>Properties of cookies, and what to guard against</h3><button class="know">Mark known</button></header>
+    <p class="ans"><b>Quiz answer:</b> A cookie is a small piece of data the server asks the browser to store and send back automatically on matching requests. Its attributes (HttpOnly, Secure, SameSite, Domain/Path, Expires/Max-Age) control who can read it, when it's sent and how long it lives. We guard against XSS, CSRF, sniffing, session fixation and tampering.</p>
+    <table class="stack"><thead><tr><th>Attribute</th><th>Purpose</th></tr></thead><tbody>
+      <tr><td>HttpOnly</td><td>JavaScript can't read it: protects against token theft via XSS</td></tr>
+      <tr><td>Secure</td><td>Only sent over HTTPS</td></tr>
+      <tr><td>SameSite</td><td>Strict / Lax / None: whether it's sent on cross-site requests, protects against CSRF</td></tr>
+      <tr><td>Domain / Path</td><td>Which hosts and paths receive it</td></tr>
+      <tr><td>Expires / Max-Age</td><td>Lifetime; without them it's a session cookie</td></tr>
+    </tbody></table>
+<pre><code>res.cookie('token', jwt, { httpOnly: true, secure: true, sameSite: 'strict', maxAge: 15 * 60 * 1000 });</code></pre>
+    <ul><li><b>XSS</b>: HttpOnly, escape output. <b>CSRF</b>: browsers attach cookies automatically, so use SameSite and CSRF tokens. <b>Sniffing</b>: Secure + HTTPS. <b>Session fixation</b>: new session ID after login. <b>Tampering</b>: sign cookies, never trust contents. Don't store sensitive data in cookies or scope them too broadly.</li></ul>
+  </article>
+
+  <article class="ix topic" data-id="oauth"><header><h3>What is OAuth? What is OpenID?</h3><button class="know">Mark known</button></header>
+    <p class="ans"><b>Quiz answer:</b> <b>OAuth 2.0</b> is an authorisation framework for delegated access: a user lets an app access their resources on another service without sharing their password, and the app gets an access token limited by scopes. <b>OpenID Connect</b> is an authentication layer on top of OAuth 2.0 that adds an ID token saying who the user is, which is what powers "Log in with Google".</p>
+    <table class="stack"><thead><tr><th></th><th>OAuth 2.0</th><th>OpenID Connect</th></tr></thead><tbody>
+      <tr><td>Purpose</td><td>Authorisation (access to resources)</td><td>Authentication (who the user is)</td></tr>
+      <tr><td>Token</td><td>Access token</td><td>ID token (a JWT) + access token</td></tr>
+      <tr><td>Extras</td><td>Scopes</td><td><code>openid</code> scope, UserInfo endpoint</td></tr>
+      <tr><td>Example</td><td>"Let this app read my calendar"</td><td>"Log in with Google"</td></tr>
+    </tbody></table>
+  </article>
+
+  <article class="ix topic" data-id="oflow"><header><h3>Explain the flow of auth in an app using OAuth</h3><button class="know">Mark known</button></header>
+    <p class="ans"><b>Quiz answer:</b> Using the Authorization Code flow (with PKCE): the app redirects the user to the provider, the user logs in there and consents, the provider redirects back with a short-lived code, the backend swaps that code for tokens, and the app uses the ID token to identify the user and creates its own session or JWT.</p>
+    <ol>
+      <li>User clicks "Log in with Google".</li>
+      <li>App redirects to the authorization server with <code>client_id</code>, <code>redirect_uri</code>, <code>scope</code> (<code>openid email profile</code>), <code>state</code> (anti-CSRF) and a PKCE <code>code_challenge</code>.</li>
+      <li>User logs in at the provider and consents. Your app never sees the password.</li>
+      <li>Provider redirects to <code>redirect_uri</code> with an authorization code (app checks <code>state</code> matches).</li>
+      <li>Backend sends the code plus <code>client_secret</code> or PKCE <code>code_verifier</code> to the token endpoint and gets an access token, optional refresh token and (OIDC) ID token.</li>
+      <li>App reads the ID token or calls the provider API, then issues its own session or JWT.</li>
+    </ol>
+    <ul><li><b>PKCE:</b> the app sends a hash first and proves it with the original value later, so a stolen code is useless. Needed for SPAs and mobile apps that can't keep a client secret.</li></ul>
+  </article>
+
+  <h2 class="grp" id="g3">Slide 3: More (Angular)</h2>
+
+  <article class="ix topic" data-id="guards"><header><h3>Purpose of route guards in Angular, and their limitations</h3><button class="know">Mark known</button></header>
+    <p class="ans"><b>Quiz answer:</b> Route guards are functions the Angular router runs before a navigation to decide whether it can go ahead, be blocked, or be redirected, for example sending logged-out users to <code>/login</code> or keeping non-admins off <code>/admin</code>. Their big limitation is that they run in the browser, so they're a UX feature, not security: the server must still check every request.</p>
+    <ul>
+      <li>Types: <code>canActivate</code> (enter route), <code>canActivateChild</code>, <code>canDeactivate</code> (leave, e.g. unsaved changes), <code>canMatch</code> (whether the route matches at all), plus <code>resolve</code> to pre-fetch data.</li>
+      <li><b>Limitations:</b> users can edit the JS or call the API directly with Postman; a guard checking that a token exists doesn't verify its signature or expiry; hidden pages still ship in the bundle; <code>canActivate</code> doesn't stop a lazy chunk downloading (<code>canMatch</code> does); a guard can't protect data, only navigation.</li>
+    </ul>
+<pre><code>export const authGuard: CanActivateFn = () =&gt; {
+  const auth = inject(AuthService), router = inject(Router);
+  return auth.isLoggedIn() ? true : router.createUrlTree(['/login']);
+};
+{ path: 'admin', component: AdminComponent, canActivate: [authGuard, adminGuard] }</code></pre>
+  </article>
+
+  <article class="ix topic" data-id="routes"><header><h3>Purpose of routes in Angular</h3><button class="know">Mark known</button></header>
+    <p class="ans"><b>Quiz answer:</b> Routes map URL paths to components, so a single page application can switch views without a full page reload while keeping bookmarkable URLs and a working back button. The router renders the matched component into <code>&lt;router-outlet&gt;</code>.</p>
+    <ul><li>Features: route params (<code>catches/:id</code>, read via <code>ActivatedRoute</code> or component input binding), redirects, wildcard <code>**</code> for a 404 page, nested child routes, guards and lazy loading.</li><li>Navigate with <code>routerLink</code> in templates or <code>router.navigate()</code> in code.</li></ul>
+<pre><code>export const routes: Routes = [
+  { path: '', redirectTo: 'catches', pathMatch: 'full' },
+  { path: 'catches', component: CatchListComponent },
+  { path: 'catches/:id', component: CatchDetailComponent },
+  { path: '**', component: NotFoundComponent }
+];</code></pre>
+  </article>
+
+  <article class="ix topic" data-id="lazy"><header><h3>What is lazy loading?</h3><button class="know">Mark known</button></header>
+    <p class="ans"><b>Quiz answer:</b> Lazy loading means a feature's code is only downloaded when its route is first visited, instead of all at startup. Angular splits it into a separate chunk using a dynamic <code>import()</code>, which makes the initial bundle smaller and the app load faster.</p>
+<pre><code>{ path: 'admin', loadComponent: () =&gt; import('./admin/admin.component').then(m =&gt; m.AdminComponent) }
+{ path: 'stats', loadChildren: () =&gt; import('./stats/stats.routes').then(m =&gt; m.STATS_ROUTES) }</code></pre>
+    <ul><li>Trade-off: a small delay the first time that route opens (preloading strategies can fetch chunks in the background).</li><li>Template-level version: <code>@defer</code> blocks lazy load parts of a page.</li></ul>
+  </article>
+
+  <article class="ix topic" data-id="ssr"><header><h3>What is server side rendering?</h3><button class="know">Mark known</button></header>
+    <p class="ans"><b>Quiz answer:</b> With SSR the server runs the Angular app and sends fully rendered HTML for the first request, so the browser can show content straight away. The JavaScript then loads and <b>hydration</b> makes that HTML interactive. Without SSR (client side rendering) the browser gets an almost empty page and has to download and run the JS before anything appears.</p>
+    <ul><li><b>Benefits:</b> faster first paint, better SEO, proper link previews on social media, better on slow devices.</li><li><b>Costs:</b> needs a Node server (not just static hosting), more complexity, and code must avoid browser-only APIs like <code>window</code>, <code>document</code> and <code>localStorage</code> on the server (check with <code>isPlatformBrowser</code> or <code>afterNextRender</code>).</li><li>Set up with <code>ng add @angular/ssr</code>. Related: prerendering (SSG) builds pages at build time.</li></ul>
+  </article>
+
+  <article class="ix topic" data-id="interceptor"><header><h3>Purpose of an HTTP interceptor, with two examples</h3><button class="know">Mark known</button></header>
+    <p class="ans"><b>Quiz answer:</b> An HTTP interceptor sits between the app and <code>HttpClient</code>, seeing every outgoing request and incoming response in one place. It's used for cross-cutting concerns so you don't repeat code in every service. Two examples: an <b>auth interceptor</b> that adds the JWT as an <code>Authorization: Bearer</code> header, and an <b>error interceptor</b> that catches responses like 401 and logs the user out or redirects to login.</p>
+<pre><code>export const authInterceptor: HttpInterceptorFn = (req, next) =&gt; {
+  const token = inject(AuthService).getToken();
+  return next(token ? req.clone({ setHeaders: { Authorization: `Bearer ${token}` } }) : req);
+};
+export const errorInterceptor: HttpInterceptorFn = (req, next) =&gt; {
+  const router = inject(Router);
+  return next(req).pipe(catchError(err =&gt; {
+    if (err.status === 401) router.navigate(['/login']);
+    return throwError(() =&gt; err);
+  }));
+};
+provideHttpClient(withInterceptors([authInterceptor, errorInterceptor]));</code></pre>
+    <ul><li>Requests are immutable, so you <code>clone()</code> them to change headers.</li><li>Other uses: a loading spinner, logging, refreshing an expired token, adding <code>withCredentials</code> for cookies, an API key header.</li></ul>
+    <p class="empty">Check your own module code for the exact interceptors you used this year; auth and error handling are the usual pair.</p>
+  </article>
+
+  <h2 class="grp" id="g0">Extra: architecture (from your notes)</h2>
+
+  <article class="ix topic" data-id="tier"><header><h3>3-tier and N-tier architecture</h3><button class="know">Mark known</button></header>
+    <p class="ans"><b>Quiz answer:</b> 3-tier architecture splits an app into a presentation tier (the UI, e.g. Angular), an application tier (business logic, e.g. Express) and a data tier (persistence, e.g. MongoDB). The presentation tier only talks to the application tier, never the database. N-tier extends this with more tiers such as an API gateway, cache, message queue or separate microservices.</p>
+    <ul><li>Pros: maintainability, independent scaling, better security. Cons: more complexity and network hops.</li></ul>
+  </article>
+  <p class="empty" id="nnone" hidden>No notes match that search.</p>
+</div></section>
+
+<style>
+.qhead{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;color:var(--mute);font-size:15px;margin-bottom:10px}
+.qq{font-size:clamp(20px,3vw,26px);line-height:1.3;font-weight:600;margin:24px 0 18px;text-wrap:balance}
+.opts{display:grid;gap:10px}
+.opt{text-align:left;padding:12px 16px;min-height:48px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);font-size:17px}
+.opt:hover:not(:disabled){border-color:var(--blue)}
+.opt.right{background:var(--okbg);border-color:var(--ok);color:var(--ok);font-weight:600}
+.opt.wrong{background:var(--badbg);border-color:var(--red);color:var(--red)}
+.opt:disabled{cursor:default}
+.exp{margin:16px 0 0;padding:12px 16px;border-radius:6px;background:light-dark(#eef4fb,#132235);border-left:4px solid var(--blue)}
+.big{font-size:clamp(40px,8vw,64px);font-weight:700;line-height:1;color:var(--blue);margin:24px 0 8px}
+.miss{margin:18px 0 0;padding:0;list-style:none}.miss li{border-top:1px solid var(--line);padding:12px 0}.miss b{display:block}
+</style>
+<section class="band view" id="v-quiz" aria-labelledby="quiz-h"><div class="wrap">
+  <h2 id="quiz-h" class="sr">Practice quiz</h2>
+  <div class="bar">
+    <label for="qgrp" class="count">Topics</label>
+    <select id="qgrp"><option value="all">All slides</option><option value="1">Slide 1</option><option value="2">Slide 2</option><option value="3">Slide 3: Angular</option></select>
+    <button class="btn pri" id="qstart">New 10-question quiz</button>
+    <span class="count" id="qbest"></span>
+  </div>
+  <div class="ix" id="qbox" aria-live="polite"></div>
+</div></section>
+</main>
+
+<script>
+{
+const ls={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const $=s=>document.querySelector(s);
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const GN={0:"Extra: architecture",1:"Slide 1",2:"Slide 2",3:"Slide 3: Angular"};
+
+/* views */
+const views=['cards','notes','quiz'];
+function show(){const h=location.hash.slice(1);const v=views.includes(h)?h:(document.getElementById(h)?'notes':'cards');
+  for(const x of views)document.getElementById('v-'+x).classList.toggle('on',x===v);
+  document.querySelectorAll('.tabs a').forEach(a=>a.toggleAttribute('aria-current',false)||a.dataset.v===v&&a.setAttribute('aria-current','page'));
+  if(v==='notes'&&!views.includes(h)){const t=document.getElementById(h);t&&t.scrollIntoView()}}
+addEventListener('hashchange',show);
+
+/* known topics */
+const topics=[...document.querySelectorAll('.topic')];
+let known=new Set(ls.get('wp2-known',[]));
+function paintKnown(){topics.forEach(t=>{const b=t.querySelector('.know'),k=known.has(t.dataset.id);b.setAttribute('aria-pressed',k);b.textContent=k?'Known ✓':'Mark known'});
+  const n=topics.filter(t=>known.has(t.dataset.id)).length;$('#mbar').style.width=(n/topics.length*100)+'%';$('#mtxt').textContent=n+' of '+topics.length+' topics marked known'}
+topics.forEach(t=>t.querySelector('.know').addEventListener('click',()=>{const id=t.dataset.id;known.has(id)?known.delete(id):known.add(id);ls.set('wp2-known',[...known]);paintKnown()}));
+
+/* search */
+$('#nsearch').addEventListener('input',e=>{const q=e.target.value.trim().toLowerCase();let n=0;
+  topics.forEach(t=>{const m=!q||t.textContent.toLowerCase().includes(q);t.hidden=!m;if(m)n++});
+  document.querySelectorAll('.grp').forEach(g=>{let s=g.nextElementSibling,any=false;while(s&&!s.classList.contains('grp')){if(s.classList.contains('topic')&&!s.hidden)any=true;s=s.nextElementSibling}g.hidden=!any});
+  $('#nres').textContent=q?n+' match'+(n===1?'':'es'):'';$('#nnone').hidden=n>0});
+
+/* flashcards [group, question, answer] */
+const CARDS=[
+[1,"What is MongoDB?","An open source NoSQL document database. It stores JSON-like (BSON) documents in collections inside a database, has a flexible schema, scales horizontally with sharding and uses replica sets for high availability."],
+[1,"Document vs collection vs database (MongoDB)","Document: one record, like a row, with a unique _id. Collection: a group of documents, like a table. Database: a container of collections."],
+[1,"When do you embed vs reference in MongoDB?","Embed when related data is read together and bounded (one-to-few). Reference by ObjectId when it's shared, large or grows without limit; Mongoose populate() follows references."],
+[1,"Why use Mongoose if MongoDB is schema-less?","It adds schemas, validation, defaults, types and model methods in the app, so data stays consistent even though the database doesn't enforce structure."],
+[1,"What is a resource in REST?","Anything you can name, identified by a URL such as /catches or /catches/42. URLs are nouns; the HTTP method is the verb."],
+[1,"Map CRUD to HTTP methods","Create: POST. Read: GET. Update: PUT (replace whole) or PATCH (partial). Delete: DELETE."],
+[1,"What does stateless mean in REST?","Each request carries everything the server needs (e.g. the token). The server keeps no memory of the client between requests, which makes scaling easy."],
+[1,"401 vs 403","401 Unauthorized means not authenticated (missing or invalid credentials). 403 Forbidden means authenticated but not allowed to do this."],
+[1,"What do 400, 404, 409 and 429 mean?","400 Bad Request (malformed or invalid). 404 Not Found. 409 Conflict with current state (e.g. email already registered). 429 Too Many Requests (rate limit exceeded)."],
+[1,"201 vs 204","201 Created: a POST made a new resource. 204 No Content: success with an empty body, common for DELETE."],
+[1,"What is a safe HTTP method?","One that doesn't change server state, it only reads: GET, HEAD, OPTIONS."],
+[1,"What does idempotent mean?","Sending the same request once or many times leaves the server in the same state. GET, HEAD, OPTIONS, PUT and DELETE are idempotent."],
+[1,"Is POST idempotent? Is PATCH?","POST no: each call creates a new resource. PATCH isn't guaranteed: e.g. 'increment count by 1' changes the result every time."],
+[1,"Is DELETE safe?","No. It's idempotent but not safe, because it changes state. Every safe method is idempotent, but not the other way round."],
+[1,"What is CORS?","Cross-Origin Resource Sharing: a browser mechanism where the server sends Access-Control-Allow-* headers to say which other origins may read its responses. It relaxes the same-origin policy."],
+[1,"Why do we need CORS in our projects?","Angular on localhost:4200 and Express on localhost:3000 are different origins (the port differs), so the browser blocks reading API responses unless the API sends CORS headers."],
+[1,"What makes up an origin?","Scheme + host + port. http vs https, a different domain, or a different port all make a different origin."],
+[1,"What is a CORS preflight request?","An automatic OPTIONS request the browser sends before a non-simple request (PUT/PATCH/DELETE, JSON content type, Authorization header) to ask whether the real request is allowed."],
+[1,"What is Express middleware?","A function (req, res, next) that runs in registration order and either ends the response or calls next(). Used for body parsing, logging, auth, validation and error handling."],
+[1,"Route parameter vs query string vs body","Route param /catches/:id → req.params.id, identifies a resource. Query /catches?species=pike → req.query.species, filters or sorts. Body → req.body, data for POST/PUT/PATCH."],
+[1,"How is error-handling middleware different?","It takes 4 arguments (err, req, res, next), is registered after all routes, and runs when something calls next(err)."],
+[1,"Authentication vs authorisation","Authentication: who are you? (verify identity). Authorisation: what are you allowed to do? (roles, ownership). Authentication always comes first."],
+[1,"How does token based authentication work?","Client logs in → server verifies credentials and signs a token → client stores it and sends Authorization: Bearer <token> every request → server verifies the signature with no session lookup."],
+[1,"What are the three parts of a JWT?","header.payload.signature, each Base64URL encoded. Header: algorithm and type. Payload: claims (sub, role, iat, exp). Signature: computed over header and payload with a secret or private key."],
+[1,"What makes a JWT secure?","The signature. Change any part of the payload and the signature no longer matches, so verification fails. Only whoever holds the key can sign a valid token."],
+[1,"Can anyone read a JWT payload?","Yes. It's only Base64URL encoded, not encrypted, so never put passwords or sensitive data in it."],
+[1,"Hashing vs encryption","Hashing: one way, fixed length output, can't be reversed (passwords). Encryption: two way with a key, data can be recovered (messages, files). Encoding like Base64 is neither."],
+[1,"Why do we need refresh tokens?","Access tokens are short lived to limit damage if stolen. A long lived refresh token gets new access tokens without logging in again, and can be revoked on the server."],
+[1,"What is refresh token rotation?","Each refresh issues a new refresh token and invalidates the old one. If an old one is reused, that signals theft."],
+[2,"Best way to store passwords?","A slow, salted password hash: bcrypt, Argon2 or scrypt. Never plain text, encryption, or fast hashes like MD5, SHA-1 or plain SHA-256."],
+[2,"What is a salt?","A unique random value added to each password before hashing, so identical passwords produce different hashes and precomputed rainbow tables don't work. bcrypt stores it inside the hash."],
+[2,"What is the work factor (cost)?","A setting that makes hashing deliberately slow (bcrypt cost 10 to 12) so brute force is expensive. Increase it as hardware gets faster."],
+[2,"Name ways to secure a REST API","HTTPS; authentication and authorisation on every protected route; input validation (Zod); rate limiting; CORS allow list; helmet headers; generic error messages; no secrets in URLs; secrets in env variables; short-lived tokens; hashed passwords."],
+[2,"Session based vs token based","Session: server stores state, browser holds a session ID cookie, server looks it up each request; easy to revoke, harder to scale. Token: stateless signed token the server just verifies; scales easily, hard to revoke before expiry."],
+[2,"Main cookie attributes","HttpOnly (JS can't read it), Secure (HTTPS only), SameSite Strict/Lax/None (cross-site sending, CSRF), Domain/Path (scope), Expires/Max-Age (lifetime)."],
+[2,"What is CSRF and how do you stop it?","Cross-Site Request Forgery: another site makes the user's browser send a request with their cookies attached. Stop it with SameSite cookies and CSRF tokens."],
+[2,"What is XSS and how do you stop it?","Cross-Site Scripting: injected script runs in your page and can steal tokens or act as the user. Stop it by escaping output, validating input, HttpOnly cookies and a Content Security Policy."],
+[2,"What is OAuth 2.0?","An authorisation framework for delegated access: a user lets an app access their resources on another service, via scoped access tokens, without sharing their password."],
+[2,"What is OpenID Connect?","An authentication layer on top of OAuth 2.0. It adds an ID token (a JWT with sub, email, name), the openid scope and a UserInfo endpoint. It's what 'Log in with Google' uses."],
+[2,"Steps of the OAuth Authorization Code flow","Redirect to provider (client_id, redirect_uri, scope, state, PKCE challenge) → user logs in and consents → redirect back with a code → backend swaps the code for tokens → app identifies the user and creates its own session or JWT."],
+[2,"What is the state parameter for in OAuth?","A random value the app sends and checks when the provider redirects back, to prevent CSRF on the redirect."],
+[2,"What is PKCE?","Proof Key for Code Exchange: the app sends a hashed code_challenge first, then proves it with the code_verifier when swapping the code, so an intercepted code is useless. Needed for SPAs and mobile apps without a client secret."],
+[3,"Purpose of route guards in Angular","Functions the router runs before navigation (canActivate, canActivateChild, canDeactivate, canMatch) to allow, block or redirect, e.g. send logged-out users to /login or keep non-admins off /admin."],
+[3,"Limitations of route guards","They run in the browser, so they're UX not security: users can edit the code or call the API directly, so the server must enforce auth. A token-exists check doesn't verify the signature. canActivate doesn't stop a lazy chunk downloading (canMatch does)."],
+[3,"Purpose of routes in Angular","Map URL paths to components so a SPA can change views without a full reload, with bookmarkable URLs and a working back button. Supports params, redirects, wildcard 404s, child routes, guards and lazy loading."],
+[3,"What is lazy loading?","Loading a feature's code only when its route is first visited, using loadComponent or loadChildren with a dynamic import(). It splits the app into chunks so the initial bundle is smaller and startup is faster."],
+[3,"What is server side rendering?","The server runs Angular and sends fully rendered HTML for the first request, then hydration makes it interactive in the browser. Faster first paint and better SEO; needs a Node server and code that avoids window/localStorage on the server."],
+[3,"Purpose of an HTTP interceptor","It sits between the app and HttpClient and sees every request and response in one place, for cross-cutting work like adding headers, handling errors, logging or showing a loader."],
+[3,"Two examples of interceptors","Auth interceptor: clones each request and adds Authorization: Bearer <token>. Error interceptor: catches errors like 401 and logs out, redirects to login or refreshes the token."],
+[0,"What are the three tiers in 3-tier architecture?","Presentation (UI, e.g. Angular), application (business logic, e.g. Express) and data (persistence, e.g. MongoDB). The presentation tier only talks to the application tier."],
+[0,"What does N-tier add?","More tiers beyond three, such as an API gateway, caching (Redis), message queues or separate microservices. Better scaling and separation, at the cost of complexity."]
+];
+let deck=[],fi=0,flipped=false,got=new Set();
+function buildDeck(sh){const g=$('#fgrp').value;deck=CARDS.filter(c=>g==='all'||String(c[0])===g);if(sh)deck=shuffle(deck);fi=0;got=new Set();paintCard()}
+function paintCard(){const c=deck[fi];flipped=false;$('#ftag').textContent=GN[c[0]];$('#fq').textContent=c[1];$('#fa').textContent=c[2];$('#fa').hidden=true;$('#fside').textContent='Question';
+  $('#fcount').textContent='Card '+(fi+1)+' of '+deck.length+' · '+got.size+' got'}
+function flip(){flipped=!flipped;$('#fa').hidden=!flipped;$('#fside').textContent=flipped?'Answer':'Question'}
+const move=d=>{fi=(fi+d+deck.length)%deck.length;paintCard()};
+$('#fcard').addEventListener('click',flip);
+$('#fnext').addEventListener('click',()=>move(1));$('#fprev').addEventListener('click',()=>move(-1));
+$('#fgot').addEventListener('click',()=>{got.add(deck[fi][1]);move(1)});
+$('#fagain').addEventListener('click',()=>{const c=deck.splice(fi,1)[0];deck.splice(Math.min(fi+3,deck.length),0,c);if(fi>=deck.length)fi=0;paintCard()});
+$('#fshuf').addEventListener('click',()=>buildDeck(true));$('#fgrp').addEventListener('change',()=>buildDeck(false));
+addEventListener('keydown',e=>{if(!$('#v-cards').classList.contains('on')||/INPUT|SELECT|TEXTAREA/.test(e.target.tagName))return;
+  if(e.key===' '&&e.target.id!=='fcard'&&e.target.tagName!=='BUTTON'){e.preventDefault();flip()}else if(e.key==='ArrowRight')move(1);else if(e.key==='ArrowLeft')move(-1)});
+
+/* quiz [group, question, options, correct index, explanation] */
+const Q=[
+[1,"A logged-in user tries to delete another angler's catch. Which status fits best?",["401 Unauthorized","403 Forbidden","404 Not Found","409 Conflict"],1,"They're authenticated (so not 401) but not authorised to touch someone else's data, so 403."],
+[1,"Which method is idempotent but NOT safe?",["GET","POST","DELETE","OPTIONS"],2,"DELETE changes state (not safe) but repeating it leaves the same end state (idempotent)."],
+[1,"Which of these is NOT idempotent?",["PUT","DELETE","POST","HEAD"],2,"Each POST creates a new resource, so repeating it changes the result."],
+[1,"An origin is made of:",["The host only","Scheme + host + port","Domain + path","IP address + path"],1,"Change any of scheme, host or port and it's a different origin."],
+[1,"Angular on localhost:4200 calls Express on localhost:3000 and the browser blocks the response. Why?",["Ports don't matter, so it must be a server crash","Different port means different origin, and the API hasn't sent CORS headers","Express blocks GET requests by default","Browsers don't allow HTTP on localhost"],1,"Same host, different port: cross-origin. Add the cors middleware with the Angular origin allowed."],
+[1,"Who actually enforces CORS?",["Express","The browser","MongoDB","Postman"],1,"Browsers enforce it; Postman and curl ignore it, which is why requests can work there but fail in Angular."],
+[1,"Before a cross-origin PUT with an Authorization header, the browser first sends:",["A HEAD request","An OPTIONS preflight request","A GET request","Nothing extra"],1,"Non-simple requests trigger an OPTIONS preflight asking which methods and headers are allowed."],
+[1,"In app.get('/catches/:id', ...) how do you read the id?",["req.query.id","req.body.id","req.params.id","req.headers.id"],2,"Named route segments land in req.params. Query strings go to req.query."],
+[1,"A middleware function neither sends a response nor calls next(). What happens?",["Express skips it automatically","The request hangs","Express sends a 500","The next route runs anyway"],1,"Control never moves on and no response is sent, so the client waits until it times out."],
+[1,"How does Express recognise error-handling middleware?",["It's named errorHandler","It has 4 parameters (err, req, res, next)","It's registered first","It's added with app.error()"],1,"The four-argument signature marks it as an error handler; register it after the routes."],
+[1,"Which part of a JWT stops a user changing their role from user to admin?",["Header","Payload","Signature","The exp claim"],2,"Editing the payload invalidates the signature, and without the secret they can't re-sign it."],
+[1,"The payload of a JWT is:",["Encrypted with the secret","Base64URL encoded and readable by anyone","Hashed with bcrypt","Compressed binary"],1,"Encoded, not encrypted: decode it on jwt.io and you can read every claim."],
+[1,"Which JWT claim holds the expiry time?",["iat","sub","exp","aud"],2,"exp = expiry. iat = issued at, sub = subject (user id), aud = audience."],
+[1,"Why pass { algorithms: ['HS256'] } to jwt.verify?",["It speeds up verification","It blocks algorithm-switching attacks like alg: none","It's needed to decode the payload","It encrypts the token"],1,"Pinning the algorithm stops an attacker telling the server to accept an unsigned or differently signed token."],
+[1,"Hashing is best described as:",["Two-way, reversible with a key","One-way with a fixed length output","The same as Base64 encoding","Reversible if you know the salt"],1,"A hash can't be turned back into the input; you verify by hashing again and comparing."],
+[1,"Why are access tokens kept short lived?",["To save bandwidth","To limit the damage window if one is stolen","JWTs have a maximum length","MongoDB deletes old tokens"],1,"They're sent with every request, so they're exposed often. Short expiry limits misuse."],
+[1,"Refresh tokens can be revoked because:",["They're tracked server side","They're unsigned","They're encrypted","The browser deletes them on logout"],0,"The server keeps a record of valid refresh tokens, so it can invalidate one (logout, stolen device)."],
+[1,"MongoDB stores records as:",["Rows in tables","JSON-like (BSON) documents in collections","XML files","Key-value pairs only"],1,"Documents grouped into collections, inside a database."],
+[1,"A good reason to reference rather than embed in MongoDB:",["The data is always read together","The related data is shared or grows without limit","You want fewer queries","It's a small one-to-few relationship"],1,"Unbounded or shared data would bloat or duplicate inside documents, so store an ObjectId reference."],
+[1,"Routes /users/me and /users/:id both exist. What order should they be registered in?",["/users/:id first","/users/me first","Order doesn't matter","You can't have both"],1,"Express matches in order; if :id is first it will catch 'me' as an id."],
+[2,"Which should you use to store passwords?",["AES-256 encryption","SHA-256","bcrypt","Base64"],2,"bcrypt is slow and salted. AES is reversible, SHA-256 is too fast to resist brute force, Base64 is just encoding."],
+[2,"What does a salt mainly defeat?",["XSS","Rainbow tables and identical hashes for identical passwords","CSRF","Man-in-the-middle attacks"],1,"A unique salt per password makes precomputed tables useless."],
+[2,"A disadvantage of token based auth compared with sessions:",["Hard to scale","Hard to revoke before expiry","Needs a shared session store","Only works with cookies"],1,"A stolen JWT stays valid until it expires unless you keep a denylist."],
+[2,"Which cookie attribute stops JavaScript reading the cookie?",["Secure","SameSite","HttpOnly","Path"],2,"HttpOnly hides the cookie from document.cookie, protecting it from XSS theft."],
+[2,"Which cookie attribute mainly protects against CSRF?",["HttpOnly","SameSite","Max-Age","Domain"],1,"SameSite controls whether the cookie is sent on cross-site requests."],
+[2,"Storing a JWT in localStorage is most exposed to:",["CSRF","XSS","SQL injection","DNS spoofing"],1,"Any injected script can read localStorage. (Cookies are more exposed to CSRF instead.)"],
+[2,"Which is NOT a good way to secure a REST API?",["Rate limiting login attempts","Putting the API key in the URL query string","Validating input with Zod","Returning generic login error messages"],1,"URLs end up in logs and history. Send secrets in headers or the body."],
+[2,"OAuth 2.0 is primarily for:",["Authentication","Delegated authorisation","Password hashing","Encrypting data at rest"],1,"It grants an app scoped access to resources. OpenID Connect adds authentication on top."],
+[2,"What does OpenID Connect add to OAuth 2.0?",["Refresh tokens","An ID token that says who the user is","CORS headers","Password salting"],1,"The ID token (a JWT with sub, email, name) plus the openid scope and UserInfo endpoint."],
+[2,"In the Authorization Code flow, what is sent back to your redirect_uri?",["The user's password","A short-lived authorization code","The client secret","A session cookie for your app"],1,"Your backend then swaps the code for tokens at the provider's token endpoint."],
+[2,"What is the OAuth state parameter for?",["Storing the user's session","Preventing CSRF on the redirect","Listing scopes","Encrypting the code"],1,"The app checks that the value coming back matches the one it sent."],
+[3,"Angular route guards are best described as:",["A security boundary that replaces server checks","A client side UX check; the server must still verify","Code that runs on the server","Only for lazy loaded routes"],1,"Anyone can bypass browser code or call the API directly, so the API must enforce auth too."],
+[3,"Which guard can stop a lazy loaded route's code being downloaded?",["canActivate","canDeactivate","canMatch","resolve"],2,"canMatch runs before the route matches, so the chunk isn't fetched if it fails."],
+[3,"Lazy loading in Angular uses:",["loadComponent / loadChildren with a dynamic import()","ngOnInit","HttpClient","*ngIf only"],0,"The dynamic import tells the build to split that code into its own chunk."],
+[3,"The main benefit of server side rendering:",["No server needed","HTML arrives already rendered, giving a faster first paint and better SEO","It removes the need for JavaScript","It stores tokens securely"],1,"The browser can show content before the JS loads; hydration then makes it interactive."],
+[3,"Under SSR, why might code that reads localStorage crash?",["localStorage is deprecated","It doesn't exist on the server (Node)","CORS blocks it","It only works in Firefox"],1,"Browser-only APIs aren't available when Angular renders on the server; guard with isPlatformBrowser."],
+[3,"An auth interceptor typically:",["Adds Authorization: Bearer <token> to outgoing requests","Hashes passwords","Renders HTML on the server","Defines the app's routes"],0,"It clones each request (they're immutable) and sets the header in one place."],
+[3,"What is the main purpose of Angular routes?",["To call the REST API","To map URL paths to components without full page reloads","To store the JWT","To validate forms"],1,"The router swaps components in <router-outlet> while keeping real, bookmarkable URLs."],
+[0,"In 3-tier architecture, the presentation tier should talk to:",["The database directly","The application tier only","Both","Nothing"],1,"The UI goes through the middleware/API, never straight to the database."]
+];
+let qs=[],qi=0,score=0,missed=[];
+const best=()=>ls.get('wp2-best',{});
+function paintBest(){const b=best()[$('#qgrp').value];$('#qbest').textContent=b!=null?'Best: '+b+'/10':''}
+function startQuiz(){const g=$('#qgrp').value;qs=shuffle(Q.filter(q=>g==='all'||String(q[0])===g)).slice(0,10).map(q=>{const o=shuffle(q[2].map((t,i)=>({t,ok:i===q[3]})));return{g:q[0],q:q[1],o,e:q[4]}});qi=0;score=0;missed=[];paintQ()}
+function paintQ(){const box=$('#qbox');box.innerHTML='';const x=qs[qi];
+  const h=document.createElement('div');h.className='qhead';h.innerHTML='<span></span><span></span>';h.children[0].textContent='Question '+(qi+1)+' of '+qs.length+' · '+GN[x.g];h.children[1].textContent='Score '+score;
+  const q=document.createElement('p');q.className='qq';q.textContent=x.q;
+  const o=document.createElement('div');o.className='opts';
+  x.o.forEach(op=>{const b=document.createElement('button');b.className='opt';b.textContent=op.t;b.addEventListener('click',()=>answer(op,b,o));o.appendChild(b)});
+  box.append(h,q,o)}
+function answer(op,b,o){const x=qs[qi];o.querySelectorAll('button').forEach((btn,i)=>{btn.disabled=true;if(x.o[i].ok)btn.classList.add('right')});
+  if(op.ok)score++;else{b.classList.add('wrong');missed.push(x)}
+  $('#qbox .qhead span:last-child').textContent='Score '+score;
+  const e=document.createElement('p');e.className='exp';e.textContent=(op.ok?'Correct. ':'Not quite. ')+x.e;
+  const n=document.createElement('button');n.className='btn pri';n.style.marginTop='14px';n.textContent=qi<qs.length-1?'Next question →':'See results';
+  n.addEventListener('click',()=>{qi++;qi<qs.length?paintQ():done()});
+  $('#qbox').append(e,n);n.focus()}
+function done(){const g=$('#qgrp').value,b=best();if(b[g]==null||score>b[g]){b[g]=score;ls.set('wp2-best',b)}paintBest();
+  const box=$('#qbox');box.innerHTML='';const big=document.createElement('p');big.className='big';big.textContent=score+'/'+qs.length;
+  const msg=document.createElement('p');msg.textContent=score>=9?'Excellent, you know this material.':score>=7?'Solid. Review the ones you missed below.':'Worth another pass through the notes and flashcards for these.';
+  box.append(big,msg);
+  if(missed.length){const ul=document.createElement('ul');ul.className='miss';missed.forEach(m=>{const li=document.createElement('li');const bq=document.createElement('b');bq.textContent=m.q;const r=document.createElement('span');r.textContent='Answer: '+m.o.find(o=>o.ok).t+'. '+m.e;li.append(bq,r);ul.appendChild(li)});box.appendChild(ul)}
+  const again=document.createElement('button');again.className='btn pri';again.style.marginTop='16px';again.textContent='Try another 10';again.addEventListener('click',startQuiz);box.appendChild(again)}
+$('#qstart').addEventListener('click',startQuiz);$('#qgrp').addEventListener('change',()=>{paintBest();startQuiz()});
+
+paintKnown();buildDeck(false);paintBest();startQuiz();show();
+}
+</script>
+</body>
+</html>
